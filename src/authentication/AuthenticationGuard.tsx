@@ -1,29 +1,22 @@
-//AuthenticationGuard.tsx
-import { useEffect } from "react";
-import { useAuth0 } from "@auth0/auth0-react";
+import { withAuthenticationRequired } from '@auth0/auth0-react';
+import React from 'react';
 
-type AuthenticationGuardProps = {
-    component: React.ComponentType;
+interface AuthenticationGuardProps {
+  component: React.ComponentType<object>;
 }
 
-const AuthenticationGuard: React.FC<AuthenticationGuardProps> = ({ component: Component }) => {
-    const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
+export const AuthenticationGuard: React.FC<AuthenticationGuardProps> = ({ component }) => {
+  const GuardedComponent = withAuthenticationRequired(component, {
+    onRedirecting: () => (
+      <div className="d-flex justify-content-center align-items-center pt-5">
+        <div className="spinner-border text-success" role="status">
+          <span className="visually-hidden">Loading profile...</span>
+        </div>
+      </div>
+    ),
+  });
 
-    useEffect(() => {
-        if (!isLoading && !isAuthenticated) {
-            loginWithRedirect();
-        }
-    }, [isAuthenticated, isLoading, loginWithRedirect]);
-
-    if (isLoading) {
-        return <div>Redirecting you to the login page...</div>;
-    }
-
-    if (!isAuthenticated) {
-        return null;
-    }
-
-    return <Component />;
+  return <GuardedComponent />;
 };
 
 export default AuthenticationGuard;

@@ -14,15 +14,15 @@ const Auth0ProviderWithNavigate: React.FC<Auth0ProviderWithNavigateProps> = ({
   children,
 }) => {
   const navigate = useNavigate();
-  const domain = "your_domain_from_auth0_application_dashboard";
-  const clientId = "client_id_from_auto0_application_dashboard" ;
-  const redirectUri = "http://localhost:5173/callback"; // make sure the port matches your server
+  const domain = "dev-s1pwkjnsbn3psa35.us.auth0.com";
+  const clientId = "bEBUhtTafdcVSH37mnAThnnX76hjFJXB";
+  const redirectUri = "http://localhost:5173/callback";
 
   const onRedirectCallback = (appState?: AppState) => {
     navigate((appState && appState.returnTo) || window.location.pathname);
   };
-  
-  if (!(domain && clientId && redirectUri)) {
+
+  if (!(domain && clientId)) {
     return null;
   }
 
@@ -32,7 +32,7 @@ const Auth0ProviderWithNavigate: React.FC<Auth0ProviderWithNavigateProps> = ({
       clientId={clientId}
       authorizationParams={{
         redirect_uri: redirectUri,
-        scope: "openid profile email",
+        scope: 'openid profile email',
       }}
       onRedirectCallback={onRedirectCallback}
       cacheLocation="localstorage"
